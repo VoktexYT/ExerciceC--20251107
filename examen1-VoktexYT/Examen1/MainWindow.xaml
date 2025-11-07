@@ -1,0 +1,81 @@
+﻿<Window x:Class="Examen1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Examen1"
+        mc:Ignorable="d"
+        Title="A25 - Examen 1" 
+        SizeToContent="Height"
+        Width="900"
+        Style="{StaticResource ResourceKey=DefaultWindowStyle}">
+    <!-- TODO: Ajouter les parties manquantes au UI -->
+
+    <Grid>
+        <Grid.Resources>
+            <Style TargetType="{x:Type ComboBox}">
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+
+                <Style.Resources>
+                    <Style BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                        <Setter Property="Foreground" Value="Black" />
+                        <Setter Property="Padding" Value="0" />
+                    </Style>
+                </Style.Resources>
+            </Style>
+            <Style TargetType="{x:Type ListView}">
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+
+                <Style.Resources>
+                    <Style BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="{x:Type TextBlock}">
+                        <Setter Property="Foreground" Value="Black" />
+                        <Setter Property="Padding" Value="0" />
+                    </Style>
+                </Style.Resources>
+            </Style>
+        </Grid.Resources>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="10">
+            <TextBlock>User :</TextBlock>
+            <ComboBox x:Name="ComboBoxUsers" SelectionChanged="ComboBoxUsers_SelectionChanged" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="10">
+            <TextBlock>Transactions :</TextBlock>
+            <ListView x:Name="ListViewTransactions" Height="300" Margin="0 0 0 10" SelectionChanged="ListViewTransactions_SelectionChanged"/>
+
+            <Button x:Name="ButtonRefundTransaction" Click="ButtonRefundTransaction_Click">Refund transaction</Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" Margin="10">
+            <Button x:Name="ButtonDeleteUser" Click="ButtonDeleteUser_Click" Background="Red" Foreground="White" FontWeight="bold">Delete User</Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="10">
+            <TextBlock>Total :</TextBlock>
+            <TextBox x:Name="TextBoxTransactionTotal" IsEnabled="False" Background="Gray"></TextBox>
+
+            <TextBlock>Amount :</TextBlock>
+            <TextBox x:Name="TextBoxAmount" TextChanged="TextBoxAmount_TextChanged" />
+
+            <TextBlock>Currency :</TextBlock>
+            <ComboBox x:Name="ComboBoxCurrency" SelectionChanged="ComboBoxCurrency_SelectionChanged" />
+
+            <TextBlock>Credit Card Number:</TextBlock>
+            <TextBox x:Name="TextBoxCreditCardNumber" TextChanged="TextBoxCreditCardNumber_TextChanged" />
+
+            <Button x:Name="ButtonAddCreditCardTransaction" Click="ButtonAddCreditCardTransaction_Click">Add credit card transaction</Button>
+            <Button x:Name="ButtonAddCashTransaction" Click="ButtonAddCashTransaction_Click">Add cash transaction</Button>
+        </StackPanel>
+    </Grid>
+</Window>
